@@ -1,6 +1,7 @@
 import { createWebHistory, createRouter } from "vue-router";
 import machineRegistrationRoutes from "./machine-registration/presentation/machine-routes.js";
-import identityAccessRoutes from "./identity-access/presentation/identity-routes.js";
+import iamRoutes from "./iam/presentation/iam-routes.js";
+import {authenticationGuard} from "./iam/infrastructure/authentication.guard.js";
 import {authGuard, withRole} from "./identity-access/presentation/auth-guard.js";
 import {USER_ROLES} from "./identity-access/domain/model/user-role.js";
 import qualityInspectorRoutes from "./quality/presentation/quality-inspector-routes.js";
@@ -18,7 +19,8 @@ const createProductionBatch = () => import('./production-batches/presentation/vi
 const batchDetail = () => import('./production-batches/presentation/views/batch-detail.view.vue');
 
 const routes = [
-    ...identityAccessRoutes,
+    { path: '/iam', name: 'iam', redirect: '/iam/sign-in', children: iamRoutes },
+    { path: '/login', redirect: '/iam/sign-in' },
     ...withRole(USER_ROLES.QUALITY_INSPECTOR, qualityInspectorRoutes),
 
     {
@@ -107,7 +109,7 @@ const routes = [
 
     {
         path: '/',
-        redirect: '/login'
+        redirect: '/iam/sign-in'
     },
 
     {
@@ -127,6 +129,7 @@ const router = createRouter({
     routes: routes
 });
 
+router.beforeEach(authenticationGuard);
 router.beforeEach(authGuard);
 
 router.beforeEach((to, from) => {

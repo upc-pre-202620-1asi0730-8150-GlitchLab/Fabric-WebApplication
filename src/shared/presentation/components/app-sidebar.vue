@@ -2,9 +2,9 @@
 
 import {useI18n} from "vue-i18n";
 import LanguageSwitcher from "./language-switcher.vue";
+import AuthenticationSection from "../../../iam/presentation/components/authentication-section.vue";
 
 const { t } = useI18n();
-const emit = defineEmits(['logout']);
 
 defineProps({
   navItems: {type: Array, default: () => []}
@@ -36,14 +36,7 @@ defineProps({
 
   <div class="app-sidebar-footer">
     <language-switcher/>
-    <div class="app-sidebar-profile">
-      <span class="app-sidebar-avatar" aria-hidden="true">UN</span>
-      <div class="app-sidebar-profile-text">
-        <span class="app-sidebar-profile-name">User Name</span>
-        <button type="button" class="app-sidebar-profile-link">{{ t('sidebar.viewProfile') }}</button>
-      </div>
-    </div>
-    <button type="button" class="app-sidebar-logout" @click="emit('logout')">{{ t('sidebar.logOut') }}</button>
+    <authentication-section/>
   </div>
   </div>
 </template>

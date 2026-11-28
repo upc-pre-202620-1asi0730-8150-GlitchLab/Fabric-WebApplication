@@ -11,13 +11,17 @@ import {
     Button, Card, Column,
     ConfirmationService,
     ConfirmDialog,
-    DataTable, Dialog, IconField, InputIcon,
+    DataTable, Dialog, FloatLabel, IconField, InputIcon,
     InputText, Menu, ProgressBar, Select,
     SelectButton, Tag, Textarea,
     Toast,
     ToastService
 } from "primevue";
 import i18n from "./i18n.js";
+import {http} from "./shared/infrastructure/base-api.js";
+import {iamInterceptor} from "./iam/infrastructure/iam.interceptor.js";
+
+http.interceptors.request.use(iamInterceptor);
 
 const app = createApp(App)
 
@@ -28,6 +32,7 @@ app
     .component('pv-card', Card)
     .component('pv-column', Column)
     .component('pv-data-table', DataTable)
+    .component('pv-float-label', FloatLabel)
     .component('pv-icon-field', IconField)
     .component('pv-input-icon', InputIcon)
     .component('pv-input-text', InputText)

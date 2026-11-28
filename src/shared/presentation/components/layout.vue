@@ -7,7 +7,6 @@ const route = useRoute();
 defineProps({
   navItems: {type: Array, default: () => []}
 });
-const emit = defineEmits(['logout']);
 const hideSidebar = computed(() => route.meta.hideSidebar === true);
 </script>
 
@@ -15,7 +14,7 @@ const hideSidebar = computed(() => route.meta.hideSidebar === true);
   <pv-toast/>
   <pv-confirm-dialog/>
   <div class="layout">
-    <app-sidebar v-if="!hideSidebar" :nav-items="navItems" @logout="emit('logout')"/>
+    <app-sidebar v-if="!hideSidebar" :nav-items="navItems"/>
     <main class="layout-content" :class="{ 'layout-content-full': hideSidebar }">
       <router-view/>
     </main>
