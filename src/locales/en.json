@@ -13,6 +13,42 @@
       }
     }
   },
+  "iam": {
+    "signIn": {
+      "title": "Sign in",
+      "subtitle": "Enter your credentials to access Fabric",
+      "submit": "Sign in",
+      "noAccount": "Don't have an account?",
+      "goToSignUp": "Sign up"
+    },
+    "signUp": {
+      "title": "Create account",
+      "subtitle": "Register to start using Fabric",
+      "submit": "Sign up",
+      "hasAccount": "Already have an account?",
+      "goToSignIn": "Sign in"
+    },
+    "fields": {
+      "username": "Username",
+      "password": "Password",
+      "role": "Role",
+      "rolePlaceholder": "Select your role"
+    },
+    "validation": {
+      "usernameRequired": "Username is required.",
+      "passwordRequired": "Password is required.",
+      "roleRequired": "Role is required."
+    },
+    "roles": {
+      "qualityInspector": "Quality inspector",
+      "productionSupervisor": "Production supervisor"
+    },
+    "errors": {
+      "invalidCredentials": "Incorrect username or password.",
+      "userExists": "That username is already registered.",
+      "generic": "Something went wrong. Please try again."
+    }
+  },
 
   "qualityInspector": {
     "nav": {
